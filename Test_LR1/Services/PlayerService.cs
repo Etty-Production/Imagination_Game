@@ -46,15 +46,5 @@ namespace Test_LR1.Services
         {
             return _deletedPlayers.ToImmutableArray();
         }
-
-        public bool RestoreFromDB(IReadOnlyCollection<Player> players)
-        {
-            bool restoreHealthy = true;
-            foreach (var player in players)
-            {
-                restoreHealthy = (restoreHealthy && AddPlayer(player.Clone()));
-            }
-            return restoreHealthy;
-        }
     }
 }

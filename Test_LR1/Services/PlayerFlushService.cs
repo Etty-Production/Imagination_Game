@@ -22,7 +22,6 @@ namespace Test_LR1.Services
         protected override async Task ExecuteAsync(CancellationToken stoppingToken)
         {
 
-            await RestoreAsync(stoppingToken);
             using var timer = new PeriodicTimer(_interval);
             try
             {
@@ -39,21 +38,7 @@ namespace Test_LR1.Services
             }
 
         }
-
-        private async Task RestoreAsync(CancellationToken stoppingToken)
-        {
-            try
-            {
-                var scope = _scope.CreateScope();
-                var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
-                var repo = scope.ServiceProvider.GetRequiredService<IPlayerRepository>();
-                IReadOnlyList<Player> players = await repo.GetFromDB(stoppingToken);
-                _players.RestoreFromDB(players);
-            }
-            catch (Exception ex) { 
-            
-            }
-        }
+        
 
         private async Task Flush(CancellationToken stoppingToken)
         {
