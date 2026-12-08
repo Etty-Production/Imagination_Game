@@ -1,0 +1,23 @@
+@startuml
+title Жизненный цикл заезда GameRoom
+
+[*] --> Countdown : комната создана и в неё вошёл игрок
+
+state "Countdown — отсчёт 3 с" as Countdown
+state "Racing — гонка" as Racing
+state "RoundOver — итоги 5 с" as RoundOver
+state "Closed — комната удалена" as Closed
+
+Countdown --> Racing : timer <= 0
+
+Racing --> RoundOver : aliveCount == 0\nили (aliveCount == 1\nи участников > 1)
+Racing --> Racing : игрок теряет жизнь,\nно жив
+
+RoundOver --> Countdown : 5 с истекли\nновый seed, жизни 3,\nпозиции сброшены
+
+Countdown --> Closed : racers.Count == 0
+Racing --> Closed : racers.Count == 0
+RoundOver --> Closed : racers.Count == 0
+
+Closed --> [*]
+@enduml

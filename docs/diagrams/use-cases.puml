@@ -1,0 +1,51 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+actor "Гость" as Guest
+actor "Игрок" as Player
+actor "Наблюдатель" as Spectator
+actor "Система" as System
+
+rectangle "Rider Online — авторизация и комнаты" {
+  usecase "UC-01 Регистрация" as UC1
+  usecase "UC-02 Вход в аккаунт" as UC2
+  usecase "UC-03 Автоматический вход на трассу" as UC3
+  usecase "UC-04 Выбор комнаты" as UC4
+  usecase "UC-05 Создание комнаты" as UC5
+  usecase "UC-06 Просмотр списка комнат" as UC6
+  usecase "UC-07 Ограничение комнаты 10 участниками" as UC7
+  usecase "UC-08 Выход из аккаунта" as UC8
+}
+
+Guest --> UC1
+Guest --> UC2
+Player --> UC3
+Player --> UC4
+Player --> UC5
+Player --> UC6
+Player --> UC8
+UC3 ..> UC6 : <<include>>
+UC7 ..> UC3 : <<include>>
+UC7 ..> UC5 : <<include>>
+System --> UC7
+
+rectangle "Rider Online — игровой процесс" {
+  usecase "UC-09 Управление машиной" as UC9
+  usecase "UC-10 HUD, жизни и лидерборд" as UC10
+  usecase "UC-11 Потеря жизни при столкновении" as UC11
+  usecase "UC-12 Возврат с края дороги" as UC12
+  usecase "UC-13 Наблюдение за лидером" as UC13
+  usecase "UC-14 Завершение заезда" as UC14
+  usecase "UC-15 Автоматический новый заезд" as UC15
+  usecase "UC-16 Удаление препятствия" as UC16
+}
+
+Player --> UC9
+Player --> UC10
+UC9 ..> UC11 : <<include>>
+UC9 ..> UC12 : <<include>>
+UC11 ..> UC16 : <<include>>
+Spectator --> UC13
+System --> UC14
+UC14 ..> UC15 : <<include>>
+@enduml

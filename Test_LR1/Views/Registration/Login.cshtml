@@ -7,6 +7,14 @@
     <div class="col-md-5">
         <h2 class="text-center mb-4">Вход</h2>
 
+        @if (Context.Request.Query.ContainsKey("databaseUnavailable"))
+        {
+            <div class="alert alert-warning" role="alert">
+                База данных сейчас недоступна. Проверьте PostgreSQL и строку подключения,
+                после чего повторите вход.
+            </div>
+        }
+
         <form asp-controller="Registration" asp-action="Login" method="post">
             @Html.AntiForgeryToken()
             <input type="hidden" name="returnUrl" value="@ViewData["ReturnUrl"]" />

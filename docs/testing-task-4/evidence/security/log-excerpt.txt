@@ -1,0 +1,16 @@
+info: Test_LR1.Controllers.RegistrationController[0]
+      Пользователь qa4_mxc1v4vwajaskk зарегистрирован.
+info: Test_LR1.Controllers.RegistrationController[0]
+      Пользователь qa4_mxc1v4vwajaskk вошёл в систему.
+warn: Test_LR1.Controllers.RegistrationController[0]
+      Неудачная попытка входа для qa4_f65921f5beef.
+warn: Test_LR1.Controllers.RegistrationController[0]
+      Неудачная попытка входа для missing_89bbe90c8bc042a3804a689ab564f25e.
+info: Test_LR1.Controllers.RegistrationController[0]
+      Пользователь qa4_mxc1v4vwajaskk вышел из системы.
+info: Test_LR1.Game.GameService[0]
+      Игрок wCzd0m2uSewIg9bFdmrP0Q вошёл в комнату room-1 (1/10)
+info: Test_LR1.Hubs.GameHub[0]
+      Клиент wCzd0m2uSewIg9bFdmrP0Q подключён к SignalR-группе room-1
+info: Test_LR1.Game.GameService[0]
+      Игрок 8XTc0ptgiX6tiFL-X-nDGQ покинул комнату room-67

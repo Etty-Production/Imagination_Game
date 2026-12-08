@@ -1,61 +1,103 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using Test_LR1.Models;
 using Test_LR1.Data;
+using Test_LR1.Models;
 
 namespace Test_LR1.Services
 {
+    /// <summary>
+    /// Репозиторий не скрывает ошибки БД: исключения пробрасываются в
+    /// PlayerFlushService, который логирует их и повторяет операцию.
+    /// </summary>
     public class PlayerRepositoryPostgress : IPlayerRepository
     {
+        private const int DeleteBatchSize = 500;
+
         private readonly ApplicationDbContext _context;
-        public PlayerRepositoryPostgress(ApplicationDbContext context) => _context = context;
+        private readonly ILogger<PlayerRepositoryPostgress> _logger;
+
+        public PlayerRepositoryPostgress(
+            ApplicationDbContext context,
+            ILogger<PlayerRepositoryPostgress> logger)
+        {
+            _context = context;
+            _logger = logger;
+        }
 
         public async Task<IReadOnlyList<Player>> GetFromDB(CancellationToken ct = default)
         {
-            List<Player> list = await _context.Players.AsNoTracking().ToListAsync(ct);
-            return list;
+            return await _context.Players
+                .AsNoTracking()
+                .ToListAsync(ct);
         }
 
         public async Task PushDB(IReadOnlyList<Player> players, CancellationToken ct = default)
         {
-            try
+            if (players.Count == 0)
             {
-                var existId = players.Select(p => p.UserId).ToList();
-                var existPlayersDict = await _context.Players.Where(p => existId.Contains(p.UserId)).ToDictionaryAsync(p => p.UserId);
-                List<Player> ToAdd = new List<Player>();
-                foreach (var rec in players)
-                {
-                    if (existPlayersDict.TryGetValue(rec.UserId, out var dbPlayer))
-                    {
-                        dbPlayer.Location_X = rec.Location_X;
-                        dbPlayer.Location_Y = rec.Location_Y;
-                        dbPlayer.HP = rec.HP;
-                        dbPlayer.IsActive = rec.IsActive;
-                    }
-                    else
-                    {
-                        ToAdd.Add(rec);
-                    }
-                }
-                if (ToAdd.Count > 0)
-                {
-                    await _context.Players.AddRangeAsync(ToAdd);
-                }
+                return;
+            }
 
-                await _context.SaveChangesAsync();
-            }
-            catch (Exception ex)
+            ct.ThrowIfCancellationRequested();
+
+            string[] ids = players
+                .Select(player => player.UserId)
+                .Distinct(StringComparer.Ordinal)
+                .ToArray();
+
+            Dictionary<string, Player> existingPlayers = await _context.Players
+                .Where(player => ids.Contains(player.UserId))
+                .ToDictionaryAsync(player => player.UserId, ct);
+
+            var toAdd = new List<Player>();
+
+            foreach (Player record in players)
             {
+                if (existingPlayers.TryGetValue(record.UserId, out Player? stored))
+                {
+                    stored.Location_X = record.Location_X;
+                    stored.Location_Y = record.Location_Y;
+                    stored.HP = record.HP;
+                    stored.IsActive = record.IsActive;
+                }
+                else
+                {
+                    toAdd.Add(record);
+                }
             }
+
+            if (toAdd.Count > 0)
+            {
+                await _context.Players.AddRangeAsync(toAdd, ct);
+            }
+
+            await _context.SaveChangesAsync(ct);
+            _logger.LogDebug("Сохранено игроков: {Count}", players.Count);
         }
+
         public async Task DeletePlayers(IReadOnlyList<string> playersId, CancellationToken ct = default)
         {
-            var existPlayersDict = await _context.Players.Where(p => playersId.Contains(p.UserId)).ToListAsync();
-            if (existPlayersDict.Count > 0)
+            if (playersId.Count == 0)
             {
-                foreach (var rec in existPlayersDict) _context.Players.Remove(rec);
-                await _context.SaveChangesAsync();
+                return;
             }
 
+            ct.ThrowIfCancellationRequested();
+
+            string[] ids = playersId
+                .Where(id => !string.IsNullOrWhiteSpace(id))
+                .Distinct(StringComparer.Ordinal)
+                .ToArray();
+
+            // Разбиение защищает от слишком большого списка параметров
+            // в одном SQL-запросе.
+            foreach (string[] chunk in ids.Chunk(DeleteBatchSize))
+            {
+                await _context.Players
+                    .Where(player => chunk.Contains(player.UserId))
+                    .ExecuteDeleteAsync(ct);
+            }
+
+            _logger.LogDebug("Удалено игроков: {Count}", ids.Length);
         }
     }
 }

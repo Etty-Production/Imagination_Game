@@ -1,0 +1,51 @@
+[
+  {
+    "users": 1,
+    "snapshotsPerSecond": 27.95,
+    "snapshotP95Ms": 50.32,
+    "setupMsMean": 140.5,
+    "errors": 0
+  },
+  {
+    "users": 10,
+    "snapshotsPerSecond": 29.33,
+    "snapshotP95Ms": 46.32,
+    "setupMsMean": 365.42,
+    "errors": 0
+  },
+  {
+    "users": 20,
+    "snapshotsPerSecond": 29.55,
+    "snapshotP95Ms": 45.59,
+    "setupMsMean": 392.57,
+    "errors": 0
+  },
+  {
+    "users": 30,
+    "snapshotsPerSecond": 28.84,
+    "snapshotP95Ms": 47.79,
+    "setupMsMean": 518.75,
+    "errors": 0
+  },
+  {
+    "users": 40,
+    "snapshotsPerSecond": 29.24,
+    "snapshotP95Ms": 48.15,
+    "setupMsMean": 540.83,
+    "errors": 0
+  },
+  {
+    "users": 80,
+    "snapshotsPerSecond": 29.87,
+    "snapshotP95Ms": 52.08,
+    "setupMsMean": 621.52,
+    "errors": 0
+  },
+  {
+    "users": 120,
+    "snapshotsPerSecond": 29.27,
+    "snapshotP95Ms": 50.27,
+    "setupMsMean": 814.17,
+    "errors": 0
+  }
+]

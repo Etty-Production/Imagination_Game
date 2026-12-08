@@ -1,0 +1,118 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="750a42a4-a78a-4bba-b86d-cbc5a4f4f2d4" name="Acsided@DESKTOP-39F0109 2026-12-06 19:37:03" runUser="DESKTOP-39F0109\Acsided" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-06T19:37:03.3406900+03:00" queuing="2026-12-06T19:37:03.3406907+03:00" start="2026-12-06T19:36:55.0065674+03:00" finish="2026-12-06T19:37:20.7234050+03:00" />
+  <TestSettings name="default" id="2e607957-97c0-46a1-b87a-7da1870f6987">
+    <Deployment runDeploymentRoot="Acsided_DESKTOP-39F0109_2026-12-06_19_37_03" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="d84a35a5-16d1-431c-91d2-5e2b86a1ddac" testId="ff878c03-e2ef-3edc-74c3-7cfd6be3ee28" testName="Test_LR1.UITests.Tests.GameDataTests.ManyRooms_AreRenderedAsScrollableList" computerName="DESKTOP-39F0109" duration="00:00:07.1921663" startTime="2026-12-06T19:37:11.6715478+03:00" endTime="2026-12-06T19:37:19.0851655+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d84a35a5-16d1-431c-91d2-5e2b86a1ddac" />
+    <UnitTestResult executionId="c717b35e-4ef0-408b-a54a-512b4620f4a5" testId="4d9eb01c-dd0a-582f-7bd0-4e02b91f9c57" testName="Test_LR1.UITests.Tests.ResponsiveTests.AuthLanding_RemainsUsableAtDesktopTabletAndMobileWidths" computerName="DESKTOP-39F0109" duration="00:00:01.2184181" startTime="2026-12-06T19:37:06.6632148+03:00" endTime="2026-12-06T19:37:08.0702154+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c717b35e-4ef0-408b-a54a-512b4620f4a5" />
+    <UnitTestResult executionId="21121689-09c0-439a-8742-7096a5d94af1" testId="e9a6771a-a67c-e3e4-15e9-4d02f6ebf65e" testName="Test_LR1.UITests.Tests.SecurityUiTests.LoginErrors_DoNotRevealWhetherUserExists" computerName="DESKTOP-39F0109" duration="00:00:01.2129558" startTime="2026-12-06T19:37:04.4430348+03:00" endTime="2026-12-06T19:37:05.8581457+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="21121689-09c0-439a-8742-7096a5d94af1" />
+    <UnitTestResult executionId="5972cb3c-a039-4ace-aff3-18be83857b33" testId="b8505782-36bc-b046-6b0f-545ec9ecb0ff" testName="Test_LR1.UITests.Tests.LandingAndAuthTests.AuthPages_NavbarLogoReturnsHomeAndFaviconIsServed" computerName="DESKTOP-39F0109" duration="00:00:00.7492905" startTime="2026-12-06T19:37:10.0127082+03:00" endTime="2026-12-06T19:37:10.9519816+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5972cb3c-a039-4ace-aff3-18be83857b33" />
+    <UnitTestResult executionId="276c04ab-db81-4979-af8d-b379e9ceeff5" testId="38522202-da31-b81f-a245-2c463c5b8a73" testName="Test_LR1.UITests.Tests.SecurityUiTests.AuthenticatedHubNegotiation_IgnoresSpoofedUserIdentifier" computerName="DESKTOP-39F0109" duration="00:00:00.5153723" startTime="2026-12-06T19:37:03.7797294+03:00" endTime="2026-12-06T19:37:04.4425970+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="276c04ab-db81-4979-af8d-b379e9ceeff5" />
+    <UnitTestResult executionId="9361c275-62c0-4ef3-be81-831b710950e5" testId="2d09450e-cbde-211b-397d-8d6e59d927a3" testName="Test_LR1.UITests.Tests.LandingAndAuthTests.LoginForm_FieldsReceiveFocusAndButtonReactsToHover" computerName="DESKTOP-39F0109" duration="00:00:00.4248428" startTime="2026-12-06T19:37:09.4122756+03:00" endTime="2026-12-06T19:37:10.0124810+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9361c275-62c0-4ef3-be81-831b710950e5" />
+    <UnitTestResult executionId="037aeda3-eec5-447b-bdbf-71a6aed55561" testId="f252347b-dd1f-243f-3be2-63a8de0eb67b" testName="Test_LR1.UITests.Tests.GameDataTests.LongDisplayName_IsAcceptedAndDoesNotBreakHud" computerName="DESKTOP-39F0109" duration="00:00:00.5329487" startTime="2026-12-06T19:37:10.9524871+03:00" endTime="2026-12-06T19:37:11.6713265+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="037aeda3-eec5-447b-bdbf-71a6aed55561" />
+    <UnitTestResult executionId="412fe5d1-65d8-494d-bd74-9a4ad2cc29dc" testId="4f9eef0a-2383-9a22-f9bc-73dabf3912e6" testName="Test_LR1.UITests.Tests.MobileEmulationTests.MobileDeviceProfile_ShowsTouchControlsAndViewportMeta" computerName="DESKTOP-39F0109" duration="00:00:00.0024132" startTime="2026-12-06T19:37:08.6948792+03:00" endTime="2026-12-06T19:37:08.8976235+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="412fe5d1-65d8-494d-bd74-9a4ad2cc29dc" />
+    <UnitTestResult executionId="da9b37da-a39e-409e-860f-f4d86e5708f5" testId="2517973f-cc8a-1eea-1d48-ec07f8fc4017" testName="Test_LR1.UITests.Tests.SecurityUiTests.ErrorPages_DoNotExposeStackPathsOrSql" computerName="DESKTOP-39F0109" duration="00:00:00.2034888" startTime="2026-12-06T19:37:03.4261652+03:00" endTime="2026-12-06T19:37:03.7791421+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="da9b37da-a39e-409e-860f-f4d86e5708f5" />
+    <UnitTestResult executionId="5eee1d31-d1ff-42e0-a3f4-36c396f14881" testId="584d9cd9-1c9c-ae0c-eaf1-02ad6f2dd9fb" testName="Test_LR1.UITests.Tests.LandingAndAuthTests.AuthLanding_ShowsIntegralLayoutAndLoginEntryPoints" computerName="DESKTOP-39F0109" duration="00:00:00.3300628" startTime="2026-12-06T19:37:08.8981427+03:00" endTime="2026-12-06T19:37:09.4120563+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5eee1d31-d1ff-42e0-a3f4-36c396f14881" />
+    <UnitTestResult executionId="3d42b086-1c81-47f5-a19d-8f53fbb53a5a" testId="44167210-23e1-e2c6-8459-d0658d079bbd" testName="Test_LR1.UITests.Tests.ResponsiveTests.AuthenticatedGame_UsesMobileHudWithoutOverflow" computerName="DESKTOP-39F0109" duration="00:00:00.6153281" startTime="2026-12-06T19:37:05.8620445+03:00" endTime="2026-12-06T19:37:06.6628434+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3d42b086-1c81-47f5-a19d-8f53fbb53a5a" />
+    <UnitTestResult executionId="5f4a3031-1fb7-47b7-88f6-5aeb3567718e" testId="535a3069-cf8f-202d-04b1-c2de81bbb6ab" testName="Test_LR1.UITests.Tests.ResponsiveTests.AuthLanding_SurvivesPageZoomEmulation" computerName="DESKTOP-39F0109" duration="00:00:00.4366518" startTime="2026-12-06T19:37:08.0705549+03:00" endTime="2026-12-06T19:37:08.6944158+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5f4a3031-1fb7-47b7-88f6-5aeb3567718e" />
+    <UnitTestResult executionId="25b80738-280e-4d96-9342-10d4c12d62c7" testId="e0e6ad20-33d6-93d4-16dc-7b9abbcc9c48" testName="Test_LR1.UITests.Tests.GameDataTests.ShortDisplayName_CanCreateAnotherRoom" computerName="DESKTOP-39F0109" duration="00:00:00.9026215" startTime="2026-12-06T19:37:19.0859383+03:00" endTime="2026-12-06T19:37:20.1857555+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="25b80738-280e-4d96-9342-10d4c12d62c7" />
+    <UnitTestResult executionId="e6f4a323-54c6-406d-a625-f388359d454f" testId="05c08fd7-83a0-3b7e-7cb7-c44ac74dd5a1" testName="Test_LR1.UITests.Tests.SecurityUiTests.AnonymousDirectAccess_ShowsLandingAndRejectsHubNegotiation" computerName="DESKTOP-39F0109" duration="00:00:00.3338281" startTime="2026-12-06T19:37:02.9642982+03:00" endTime="2026-12-06T19:37:03.4247017+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e6f4a323-54c6-406d-a625-f388359d454f" />
+    <UnitTestResult executionId="9154b46a-6105-4e43-91f2-cc9fafffc109" testId="3ccbc7a4-f189-d927-71b0-5e1fb3dbd2d8" testName="Test_LR1.UITests.Tests.SecurityUiTests.IdentitySpoofing_IsIgnoredByLegacySignalRHub" computerName="DESKTOP-39F0109" duration="00:00:00.9517043" startTime="2026-12-06T19:37:01.7971344+03:00" endTime="2026-12-06T19:37:02.9459890+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9154b46a-6105-4e43-91f2-cc9fafffc109" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Test_LR1.UITests.Tests.SecurityUiTests.AuthenticatedHubNegotiation_IgnoresSpoofedUserIdentifier" storage="d:\labworks\.net\test_lr1\test_lr1.uitests\bin\debug\net10.0\test_lr1.uitests.dll" id="38522202-da31-b81f-a245-2c463c5b8a73">
+      <Execution id="276c04ab-db81-4979-af8d-b379e9ceeff5" />
+      <TestMethod codeBase="D:\LabWorks\.Net\Test_LR1\Test_LR1.UITests\bin\Debug\net10.0\Test_LR1.UITests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Test_LR1.UITests.Tests.SecurityUiTests" name="AuthenticatedHubNegotiation_IgnoresSpoofedUserIdentifier" />
+    </UnitTest>
+    <UnitTest name="Test_LR1.UITests.Tests.SecurityUiTests.ErrorPages_DoNotExposeStackPathsOrSql" storage="d:\labworks\.net\test_lr1\test_lr1.uitests\bin\debug\net10.0\test_lr1.uitests.dll" id="2517973f-cc8a-1eea-1d48-ec07f8fc4017">
+      <Execution id="da9b37da-a39e-409e-860f-f4d86e5708f5" />
+      <TestMethod codeBase="D:\LabWorks\.Net\Test_LR1\Test_LR1.UITests\bin\Debug\net10.0\Test_LR1.UITests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Test_LR1.UITests.Tests.SecurityUiTests" name="ErrorPages_DoNotExposeStackPathsOrSql" />
+    </UnitTest>
+    <UnitTest name="Test_LR1.UITests.Tests.ResponsiveTests.AuthLanding_SurvivesPageZoomEmulation" storage="d:\labworks\.net\test_lr1\test_lr1.uitests\bin\debug\net10.0\test_lr1.uitests.dll" id="535a3069-cf8f-202d-04b1-c2de81bbb6ab">
+      <Execution id="5f4a3031-1fb7-47b7-88f6-5aeb3567718e" />
+      <TestMethod codeBase="D:\LabWorks\.Net\Test_LR1\Test_LR1.UITests\bin\Debug\net10.0\Test_LR1.UITests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Test_LR1.UITests.Tests.ResponsiveTests" name="AuthLanding_SurvivesPageZoomEmulation" />
+    </UnitTest>
+    <UnitTest name="Test_LR1.UITests.Tests.GameDataTests.LongDisplayName_IsAcceptedAndDoesNotBreakHud" storage="d:\labworks\.net\test_lr1\test_lr1.uitests\bin\debug\net10.0\test_lr1.uitests.dll" id="f252347b-dd1f-243f-3be2-63a8de0eb67b">
+      <Execution id="037aeda3-eec5-447b-bdbf-71a6aed55561" />
+      <TestMethod codeBase="D:\LabWorks\.Net\Test_LR1\Test_LR1.UITests\bin\Debug\net10.0\Test_LR1.UITests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Test_LR1.UITests.Tests.GameDataTests" name="LongDisplayName_IsAcceptedAndDoesNotBreakHud" />
+    </UnitTest>
+    <UnitTest name="Test_LR1.UITests.Tests.LandingAndAuthTests.AuthPages_NavbarLogoReturnsHomeAndFaviconIsServed" storage="d:\labworks\.net\test_lr1\test_lr1.uitests\bin\debug\net10.0\test_lr1.uitests.dll" id="b8505782-36bc-b046-6b0f-545ec9ecb0ff">
+      <Execution id="5972cb3c-a039-4ace-aff3-18be83857b33" />
+      <TestMethod codeBase="D:\LabWorks\.Net\Test_LR1\Test_LR1.UITests\bin\Debug\net10.0\Test_LR1.UITests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Test_LR1.UITests.Tests.LandingAndAuthTests" name="AuthPages_NavbarLogoReturnsHomeAndFaviconIsServed" />
+    </UnitTest>
+    <UnitTest name="Test_LR1.UITests.Tests.ResponsiveTests.AuthenticatedGame_UsesMobileHudWithoutOverflow" storage="d:\labworks\.net\test_lr1\test_lr1.uitests\bin\debug\net10.0\test_lr1.uitests.dll" id="44167210-23e1-e2c6-8459-d0658d079bbd">
+      <Execution id="3d42b086-1c81-47f5-a19d-8f53fbb53a5a" />
+      <TestMethod codeBase="D:\LabWorks\.Net\Test_LR1\Test_LR1.UITests\bin\Debug\net10.0\Test_LR1.UITests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Test_LR1.UITests.Tests.ResponsiveTests" name="AuthenticatedGame_UsesMobileHudWithoutOverflow" />
+    </UnitTest>
+    <UnitTest name="Test_LR1.UITests.Tests.GameDataTests.ShortDisplayName_CanCreateAnotherRoom" storage="d:\labworks\.net\test_lr1\test_lr1.uitests\bin\debug\net10.0\test_lr1.uitests.dll" id="e0e6ad20-33d6-93d4-16dc-7b9abbcc9c48">
+      <Execution id="25b80738-280e-4d96-9342-10d4c12d62c7" />
+      <TestMethod codeBase="D:\LabWorks\.Net\Test_LR1\Test_LR1.UITests\bin\Debug\net10.0\Test_LR1.UITests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Test_LR1.UITests.Tests.GameDataTests" name="ShortDisplayName_CanCreateAnotherRoom" />
+    </UnitTest>
+    <UnitTest name="Test_LR1.UITests.Tests.LandingAndAuthTests.LoginForm_FieldsReceiveFocusAndButtonReactsToHover" storage="d:\labworks\.net\test_lr1\test_lr1.uitests\bin\debug\net10.0\test_lr1.uitests.dll" id="2d09450e-cbde-211b-397d-8d6e59d927a3">
+      <Execution id="9361c275-62c0-4ef3-be81-831b710950e5" />
+      <TestMethod codeBase="D:\LabWorks\.Net\Test_LR1\Test_LR1.UITests\bin\Debug\net10.0\Test_LR1.UITests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Test_LR1.UITests.Tests.LandingAndAuthTests" name="LoginForm_FieldsReceiveFocusAndButtonReactsToHover" />
+    </UnitTest>
+    <UnitTest name="Test_LR1.UITests.Tests.SecurityUiTests.LoginErrors_DoNotRevealWhetherUserExists" storage="d:\labworks\.net\test_lr1\test_lr1.uitests\bin\debug\net10.0\test_lr1.uitests.dll" id="e9a6771a-a67c-e3e4-15e9-4d02f6ebf65e">
+      <Execution id="21121689-09c0-439a-8742-7096a5d94af1" />
+      <TestMethod codeBase="D:\LabWorks\.Net\Test_LR1\Test_LR1.UITests\bin\Debug\net10.0\Test_LR1.UITests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Test_LR1.UITests.Tests.SecurityUiTests" name="LoginErrors_DoNotRevealWhetherUserExists" />
+    </UnitTest>
+    <UnitTest name="Test_LR1.UITests.Tests.MobileEmulationTests.MobileDeviceProfile_ShowsTouchControlsAndViewportMeta" storage="d:\labworks\.net\test_lr1\test_lr1.uitests\bin\debug\net10.0\test_lr1.uitests.dll" id="4f9eef0a-2383-9a22-f9bc-73dabf3912e6">
+      <Execution id="412fe5d1-65d8-494d-bd74-9a4ad2cc29dc" />
+      <TestMethod codeBase="D:\LabWorks\.Net\Test_LR1\Test_LR1.UITests\bin\Debug\net10.0\Test_LR1.UITests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Test_LR1.UITests.Tests.MobileEmulationTests" name="MobileDeviceProfile_ShowsTouchControlsAndViewportMeta" />
+    </UnitTest>
+    <UnitTest name="Test_LR1.UITests.Tests.LandingAndAuthTests.AuthLanding_ShowsIntegralLayoutAndLoginEntryPoints" storage="d:\labworks\.net\test_lr1\test_lr1.uitests\bin\debug\net10.0\test_lr1.uitests.dll" id="584d9cd9-1c9c-ae0c-eaf1-02ad6f2dd9fb">
+      <Execution id="5eee1d31-d1ff-42e0-a3f4-36c396f14881" />
+      <TestMethod codeBase="D:\LabWorks\.Net\Test_LR1\Test_LR1.UITests\bin\Debug\net10.0\Test_LR1.UITests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Test_LR1.UITests.Tests.LandingAndAuthTests" name="AuthLanding_ShowsIntegralLayoutAndLoginEntryPoints" />
+    </UnitTest>
+    <UnitTest name="Test_LR1.UITests.Tests.SecurityUiTests.IdentitySpoofing_IsIgnoredByLegacySignalRHub" storage="d:\labworks\.net\test_lr1\test_lr1.uitests\bin\debug\net10.0\test_lr1.uitests.dll" id="3ccbc7a4-f189-d927-71b0-5e1fb3dbd2d8">
+      <Execution id="9154b46a-6105-4e43-91f2-cc9fafffc109" />
+      <TestMethod codeBase="D:\LabWorks\.Net\Test_LR1\Test_LR1.UITests\bin\Debug\net10.0\Test_LR1.UITests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Test_LR1.UITests.Tests.SecurityUiTests" name="IdentitySpoofing_IsIgnoredByLegacySignalRHub" />
+    </UnitTest>
+    <UnitTest name="Test_LR1.UITests.Tests.GameDataTests.ManyRooms_AreRenderedAsScrollableList" storage="d:\labworks\.net\test_lr1\test_lr1.uitests\bin\debug\net10.0\test_lr1.uitests.dll" id="ff878c03-e2ef-3edc-74c3-7cfd6be3ee28">
+      <Execution id="d84a35a5-16d1-431c-91d2-5e2b86a1ddac" />
+      <TestMethod codeBase="D:\LabWorks\.Net\Test_LR1\Test_LR1.UITests\bin\Debug\net10.0\Test_LR1.UITests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Test_LR1.UITests.Tests.GameDataTests" name="ManyRooms_AreRenderedAsScrollableList" />
+    </UnitTest>
+    <UnitTest name="Test_LR1.UITests.Tests.SecurityUiTests.AnonymousDirectAccess_ShowsLandingAndRejectsHubNegotiation" storage="d:\labworks\.net\test_lr1\test_lr1.uitests\bin\debug\net10.0\test_lr1.uitests.dll" id="05c08fd7-83a0-3b7e-7cb7-c44ac74dd5a1">
+      <Execution id="e6f4a323-54c6-406d-a625-f388359d454f" />
+      <TestMethod codeBase="D:\LabWorks\.Net\Test_LR1\Test_LR1.UITests\bin\Debug\net10.0\Test_LR1.UITests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Test_LR1.UITests.Tests.SecurityUiTests" name="AnonymousDirectAccess_ShowsLandingAndRejectsHubNegotiation" />
+    </UnitTest>
+    <UnitTest name="Test_LR1.UITests.Tests.ResponsiveTests.AuthLanding_RemainsUsableAtDesktopTabletAndMobileWidths" storage="d:\labworks\.net\test_lr1\test_lr1.uitests\bin\debug\net10.0\test_lr1.uitests.dll" id="4d9eb01c-dd0a-582f-7bd0-4e02b91f9c57">
+      <Execution id="c717b35e-4ef0-408b-a54a-512b4620f4a5" />
+      <TestMethod codeBase="D:\LabWorks\.Net\Test_LR1\Test_LR1.UITests\bin\Debug\net10.0\Test_LR1.UITests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Test_LR1.UITests.Tests.ResponsiveTests" name="AuthLanding_RemainsUsableAtDesktopTabletAndMobileWidths" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="ff878c03-e2ef-3edc-74c3-7cfd6be3ee28" executionId="d84a35a5-16d1-431c-91d2-5e2b86a1ddac" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4d9eb01c-dd0a-582f-7bd0-4e02b91f9c57" executionId="c717b35e-4ef0-408b-a54a-512b4620f4a5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e9a6771a-a67c-e3e4-15e9-4d02f6ebf65e" executionId="21121689-09c0-439a-8742-7096a5d94af1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b8505782-36bc-b046-6b0f-545ec9ecb0ff" executionId="5972cb3c-a039-4ace-aff3-18be83857b33" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="38522202-da31-b81f-a245-2c463c5b8a73" executionId="276c04ab-db81-4979-af8d-b379e9ceeff5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2d09450e-cbde-211b-397d-8d6e59d927a3" executionId="9361c275-62c0-4ef3-be81-831b710950e5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f252347b-dd1f-243f-3be2-63a8de0eb67b" executionId="037aeda3-eec5-447b-bdbf-71a6aed55561" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4f9eef0a-2383-9a22-f9bc-73dabf3912e6" executionId="412fe5d1-65d8-494d-bd74-9a4ad2cc29dc" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2517973f-cc8a-1eea-1d48-ec07f8fc4017" executionId="da9b37da-a39e-409e-860f-f4d86e5708f5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="584d9cd9-1c9c-ae0c-eaf1-02ad6f2dd9fb" executionId="5eee1d31-d1ff-42e0-a3f4-36c396f14881" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="44167210-23e1-e2c6-8459-d0658d079bbd" executionId="3d42b086-1c81-47f5-a19d-8f53fbb53a5a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="535a3069-cf8f-202d-04b1-c2de81bbb6ab" executionId="5f4a3031-1fb7-47b7-88f6-5aeb3567718e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e0e6ad20-33d6-93d4-16dc-7b9abbcc9c48" executionId="25b80738-280e-4d96-9342-10d4c12d62c7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="05c08fd7-83a0-3b7e-7cb7-c44ac74dd5a1" executionId="e6f4a323-54c6-406d-a625-f388359d454f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3ccbc7a4-f189-d927-71b0-5e1fb3dbd2d8" executionId="9154b46a-6105-4e43-91f2-cc9fafffc109" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Список результатов" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="Все загруженные результаты" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="15" executed="15" passed="15" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.12)&#xD;
+[xUnit.net 00:00:00.77]   Discovering: Test_LR1.UITests&#xD;
+[xUnit.net 00:00:00.83]   Discovered:  Test_LR1.UITests&#xD;
+[xUnit.net 00:00:00.87]   Starting:    Test_LR1.UITests&#xD;
+[xUnit.net 00:00:22.94]   Finished:    Test_LR1.UITests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Lab4.Philosophers/Lab4.Philosophers.csproj" />
+  <Project Path="Lab4.Philosophers.Tests/Lab4.Philosophers.Tests.csproj" />
+</Solution>

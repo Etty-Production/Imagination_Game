@@ -1,159 +1,174 @@
 ﻿@{
-	ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Rider Online — гонка на выживание";
+    Layout = "_GameLayout";
 }
 
-<script src="~/js/signalr.min.js"></script>
+@if (User.Identity?.IsAuthenticated != true)
+{
+    <div class="auth-screen">
+        <div class="auth-card">
+            <div class="brand brand-xl">RIDER<span>//</span>ONLINE</div>
 
-<script>
-    // Подключение к хабу
-    const connection = new signalR.HubConnectionBuilder()
-    .withUrl("/MouseControllerHub")
-    .configureLogging(signalR.LogLevel.Information)
-    .build();
+            <h1>Гонка на выживание</h1>
+            <p class="auth-lead">
+                Бесконечная процедурная трасса, препятствия и до десяти гонщиков в одной комнате.
+                Вся физика и столкновения считаются на сервере — побеждает последний выживший.
+            </p>
 
-    // Генерируем ID пользователя
-    let userId = "User_" + Date.now();
+            <div class="auth-actions">
+                <a class="btn-accent" asp-controller="Registration" asp-action="Login">
+                    <i class="bi bi-box-arrow-in-right"></i> Войти
+                </a>
+                <a class="btn-ghost" asp-controller="Registration" asp-action="Register">
+                    <i class="bi bi-person-plus"></i> Регистрация
+                </a>
+            </div>
 
-    // --- ОТПРАВКА ДАННЫХ НА СЕРВЕР ---
-    
-    // Отправляем позицию мыши (с задержкой для производительности)
-    let lastSendTime = 0;
-    const sendInterval = 50; // мс (20 раз в секунду)
+            <div class="auth-features">
+                <div><i class="bi bi-infinity"></i><span>Бесконечная процедурная трасса</span></div>
+                <div><i class="bi bi-people"></i><span>До 10 игроков в комнате</span></div>
+                <div><i class="bi bi-gpu-card"></i><span>Серверная физика и коллизии</span></div>
+                <div><i class="bi bi-eye"></i><span>Режим наблюдателя за лидером</span></div>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <div id="game" class="game">
+        <canvas id="game-canvas" aria-label="Игровое поле"></canvas>
 
-    connection.invoke("SendUserName", userId)
-    .catch(err => console.error("Ошибка отправки позиции:", err));
+        <div class="hud-layer">
+            <header class="hud-top">
+                <div class="brand-block">
+                    <div class="brand">RIDER<span>//</span>ONLINE</div>
+                    <div class="room-line">
+                        <span id="connection-status" class="connection-pill" data-state="connecting">
+                            <span class="connection-dot"></span>
+                            <span id="connection-text">ПОДКЛЮЧЕНИЕ</span>
+                        </span>
+                        <span id="room-label" class="room-label">Поиск трассы…</span>
+                    </div>
+                </div>
 
-    document.addEventListener("mousemove", function(e) {
-    const now = Date.now();
-    if (now - lastSendTime >= sendInterval) {
-    lastSendTime = now;
-    connection.invoke("SendMousePosition", userId, e.clientX, e.clientY)
-    .catch(err => console.error("Ошибка отправки позиции:", err));
-    }
-    });
+                <div class="top-actions">
+                    <span class="user-name" title="Вы вошли как @User.Identity?.Name">
+                        <i class="bi bi-person-circle"></i> @User.Identity?.Name
+                    </span>
+                    <button id="btn-rooms" class="hud-button" type="button">
+                        <i class="bi bi-flag"></i> Трассы
+                    </button>
+                    <form asp-controller="Registration" asp-action="Logout" method="post" class="logout-form">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="hud-button hud-button-quiet" title="Выйти из аккаунта">
+                            <i class="bi bi-box-arrow-right"></i>
+                        </button>
+                    </form>
+                </div>
+            </header>
 
-    // Отправляем события нажатия
-    document.addEventListener("mousedown", function(e) {
-    connection.invoke("SendMouseClick", userId, "mousedown", e.clientX, e.clientY)
-    .catch(err => console.error("Ошибка отправки mousedown:", err));
-    });
+            <div id="kill-feed" class="kill-feed" aria-live="polite"></div>
 
-    document.addEventListener("mouseup", function(e) {
-    connection.invoke("SendMouseClick", userId, "mouseup", e.clientX, e.clientY)
-    .catch(err => console.error("Ошибка отправки mouseup:", err));
-    });
+            <aside id="leaderboard-panel" class="hud-panel leaderboard-panel">
+                <div class="panel-head">
+                    <span><i class="bi bi-trophy"></i> Гонщики</span>
+                    <span id="alive-count" class="alive-count">0 / 0</span>
+                </div>
+                <div id="leaderboard-list" class="leaderboard-list"></div>
+            </aside>
 
-    // --- ПОЛУЧЕНИЕ ДАННЫХ С СЕРВЕРА ---
-    
-    // Отображение позиции мыши других пользователей
-    connection.on("ReceiveMousePosition", function(userId, x, y) {
-    console.log(`👤 ${userId}: (${Math.round(x)}, ${Math.round(y)})`);
-    updateCursor(userId, x, y);
-    });
+            <section id="speed-panel" class="hud-panel speed-panel">
+                <div class="speed-main">
+                    <span id="speed-value" class="speed-value">0</span>
+                    <span class="speed-unit">км/ч</span>
+                </div>
+                <div class="speed-track"><div id="speed-fill" class="speed-fill"></div></div>
+                <div class="speed-stats">
+                    <div><span>Дистанция</span><b id="distance-value">0 м</b></div>
+                    <div><span>Время</span><b id="race-time">00:00</b></div>
+                    <div><span>Жизни</span><b id="lives-value" class="lives-value">♥♥♥</b></div>
+                </div>
+            </section>
 
-    connection.on("NewUserName", function(UserId) {
-        userId = UserId;
-    });
+            <div id="phase-banner" class="phase-banner hidden" data-mode="countdown">
+                <div id="phase-kicker" class="phase-kicker"></div>
+                <div id="phase-title" class="phase-title"></div>
+                <div id="phase-sub" class="phase-sub"></div>
+            </div>
 
-    // Отображение кликов других пользователей
-    connection.on("ReceiveMouseClick", function(userId, action, x, y) {
-    console.log(`🖱️ ${userId}: ${action} at (${Math.round(x)}, ${Math.round(y)})`);
-    showClickEffect(userId, x, y, action);
-    });
+            <div id="spectator-banner" class="spectator-banner hidden"></div>
 
-    // --- ВИЗУАЛИЗАЦИЯ ---
-    
-    // Создаем контейнер для курсоров
-    const container = document.createElement('div');
-    container.id = 'cursors-container';
-    container.style.cssText = `
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 99999;
-    `;
-    document.body.appendChild(container);
+            <div class="controls-hint">
+                <span><kbd>W</kbd><kbd>↑</kbd> газ</span>
+                <span><kbd>S</kbd><kbd>↓</kbd> тормоз</span>
+                <span><kbd>A</kbd><kbd>D</kbd> руль</span>
+            </div>
 
-    function updateCursor(userId, x, y) {
-    let cursor = document.getElementById(`cursor-${userId}`);
-        
-    if (!cursor) {
-    cursor = document.createElement('div');
-    cursor.id = `cursor-${userId}`;
-    cursor.style.cssText = `
-    position: absolute;
-    width: 20px;
-    height: 20px;
-    border: 2px solid red;
-    border-radius: 50%;
-    background: rgba(255, 0, 0, 0.2);
-    transform: translate(-50%, -50%);
-    transition: all 0.05s linear;
-    `;
-    const label = document.createElement('div');
-    label.textContent = userId;
-    label.style.cssText = `
-    position: absolute;
-    top: -20px;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 10px;
-    color: red;
-    white-space: nowrap;
-    font-family: Arial;
-    `;
-    cursor.appendChild(label);
-    container.appendChild(cursor);
-    }
-        
-    cursor.style.left = x + 'px';
-    cursor.style.top = y + 'px';
-    }
+            <div class="touch-controls">
+                <div class="touch-cluster">
+                    <button type="button" class="touch-button" data-control="left" aria-label="Влево">
+                        <i class="bi bi-arrow-left"></i>
+                    </button>
+                    <button type="button" class="touch-button" data-control="right" aria-label="Вправо">
+                        <i class="bi bi-arrow-right"></i>
+                    </button>
+                </div>
+                <div class="touch-cluster">
+                    <button type="button" class="touch-button touch-brake" data-control="brake">Тормоз</button>
+                    <button type="button" class="touch-button touch-gas" data-control="throttle">Газ</button>
+                </div>
+            </div>
+        </div>
 
-    function showClickEffect(userId, x, y, action) {
-    const effect = document.createElement('div');
-    effect.style.cssText = `
-    position: absolute;
-    left: ${x}px;
-    top: ${y}px;
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    border: 3px solid ${action === 'mousedown' ? '#00ff00' : '#ff0000'};
-    transform: translate(-50%, -50%) scale(0);
-    opacity: 1;
-    pointer-events: none;
-    transition: all 0.3s ease-out;
-    `;
-    container.appendChild(effect);
-        
-    // Анимация
-    requestAnimationFrame(() => {
-    effect.style.transform = 'translate(-50%, -50%) scale(1)';
-    effect.style.opacity = '0';
-    });
-        
-    setTimeout(() => effect.remove(), 300);
-    }
+        <div id="join-overlay" class="overlay">
+            <div class="overlay-card join-card">
+                <div class="brand brand-xl">RIDER<span>//</span>ONLINE</div>
+                <p id="join-status" class="overlay-status">Подключение к серверу…</p>
+                <div id="join-loader" class="loader"></div>
+                <div class="overlay-actions">
+                    <button id="btn-retry" type="button" class="btn-accent hidden">Повторить</button>
+                    <button id="btn-open-rooms" type="button" class="btn-ghost hidden">Выбрать трассу</button>
+                </div>
+                <p class="overlay-note">W / ↑ — газ · S / ↓ — тормоз · A / D — руль</p>
+            </div>
+        </div>
 
-    // --- ЗАПУСК ---
-    
-    connection.start()
-    .then(() => {
-    console.log(`✅ Подключено! Ваш ID: ${userId}`);
-    console.log(`📊 Отправка позиции каждые ${sendInterval}мс`);
-    })
-    .catch(err => {
-    console.error("❌ Ошибка подключения:", err);
-    setTimeout(() => connection.start(), 5000);
-    });
+        <div id="room-modal" class="overlay hidden">
+            <div class="overlay-card room-card">
+                <div class="modal-head">
+                    <div>
+                        <div class="modal-kicker">Онлайн-комнаты</div>
+                        <h2>Выберите трассу</h2>
+                    </div>
+                    <button id="btn-close-rooms" type="button" class="icon-button" aria-label="Закрыть">
+                        <i class="bi bi-x-lg"></i>
+                    </button>
+                </div>
 
-    // Переподключение при обрыве
-    connection.onclose(() => {
-    console.log("🔌 Соединение потеряно. Переподключение через 5 секунд...");
-    setTimeout(() => connection.start(), 5000);
-    });
-</script>
+                <p class="modal-lead">
+                    До 10 гонщиков на комнату. Гонка перезапускается автоматически,
+                    когда на трассе остаётся один живой игрок.
+                </p>
+
+                <div id="room-list" class="room-list"></div>
+                <p id="room-error" class="room-error"></p>
+
+                <div class="modal-actions">
+                    <button id="btn-quick" type="button" class="btn-accent">
+                        <i class="bi bi-lightning-charge"></i> Быстрый старт
+                    </button>
+                    <button id="btn-create" type="button" class="btn-ghost">
+                        <i class="bi bi-plus-lg"></i> Создать трассу
+                    </button>
+                    <button id="btn-refresh" type="button" class="btn-ghost">
+                        <i class="bi bi-arrow-clockwise"></i> Обновить
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@section Scripts {
+    <script src="~/js/game.js" asp-append-version="true"></script>
+}

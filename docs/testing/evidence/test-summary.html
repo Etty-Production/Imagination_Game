@@ -1,0 +1,39 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Rider Online — сводка выполнения тестов</title>
+<style>
+body { font-family: "Segoe UI", Arial, sans-serif; background:#0c120e; color:#eef1ed; margin:0; padding:36px; }
+h1 { font-size:30px; margin:0 0 8px; }
+.sub { color:#9ba79f; margin-bottom:28px; }
+.grid { display:grid; grid-template-columns: repeat(3, 1fr); gap:16px; margin-bottom:28px; }
+.card { border:1px solid #2b3a31; border-radius:14px; padding:18px 20px; background:#111b15; }
+.card .value { font-size:34px; font-weight:800; color:#ffb020; }
+.card .label { color:#9ba79f; font-size:13px; margin-top:4px; }
+table { width:100%; border-collapse:collapse; background:#111b15; border-radius:14px; overflow:hidden; }
+th,td { text-align:left; padding:11px 14px; border-bottom:1px solid #223028; font-size:14px; }
+th { color:#9ba79f; font-size:12px; letter-spacing:.06em; text-transform:uppercase; }
+.ok { color:#71f08c; font-weight:700; }
+.note { color:#9ba79f; font-size:13px; margin-top:18px; }
+</style>
+</head>
+<body>
+<h1>Rider Online — выполнение тестов</h1>
+<div class="sub">Задание 3 · 2026-11-30 · .NET 10 · xUnit · Coverlet</div>
+<div class="grid">
+    <div class="card"><div class="value">94 / 94</div><div class="label">тестов пройдено</div></div>
+    <div class="card"><div class="value">84,98%</div><div class="label">покрытие строк</div></div>
+    <div class="card"><div class="value">74,02%</div><div class="label">покрытие ветвей</div></div>
+</div>
+<table>
+    <tr><th>Проверка</th><th>Результат</th><th>Статус</th></tr>
+    <tr><td>Сборка solution</td><td>0 ошибок, 0 предупреждений</td><td class="ok">PASS</td></tr>
+    <tr><td>Модульные тесты</td><td>World, PlayerService, GameRoom, GameService, Hubs</td><td class="ok">PASS</td></tr>
+    <tr><td>Интеграция EF Core + SQLite</td><td>PushDB / DeletePlayers / GetFromDB</td><td class="ok">PASS</td></tr>
+    <tr><td>HTTP-интеграция ASP.NET Core</td><td>Регистрация, вход, валидация, страницы</td><td class="ok">PASS</td></tr>
+    <tr><td>Сценарий состояний</td><td>Countdown → Racing → RoundOver → Countdown</td><td class="ok">PASS</td></tr>
+</table>
+<div class="note">Coverage: 1166/1372 строк, 285/385 ветвей. Исключены миграции, Program.cs и сгенерированные Razor-представления.</div>
+</body>
+</html>

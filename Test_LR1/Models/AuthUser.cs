@@ -4,6 +4,6 @@ namespace Test_LR1.Models
 {
     public class AuthUser : IdentityUser
     {
-        public string UserNickName { get; set;  }
+        public string UserNickName { get; set; } = string.Empty;
     }
 }

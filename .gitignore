@@ -146,6 +146,7 @@ _TeamCity*
 coverage*.json
 coverage*.xml
 coverage*.info
+TestResults/
 
 # Visual Studio code coverage results
 *.coverage
@@ -361,3 +362,7 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+# Task 5 load test runtime data
+load-tests/users.json
+load-tests/__pycache__/

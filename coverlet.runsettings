@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RunSettings>
+  <DataCollectionRunSettings>
+    <DataCollectors>
+      <DataCollector friendlyName="XPlat code coverage">
+        <Configuration>
+          <Format>cobertura</Format>
+          <!-- Исключаем миграции и сгенерированные Razor-представления. -->
+          <Exclude>[Test_LR1]Test_LR1.Migrations.*,[Test_LR1]AspNetCoreGeneratedDocument.*</Exclude>
+          <ExcludeByFile>**/Program.cs,**/Migrations/**/*.cs,**/Views/**/*.cshtml,**/Views/**/*.cs,**/obj/**/*.cs,**/*.g.cs,**/*.generated.cs</ExcludeByFile>
+          <SingleHit>false</SingleHit>
+          <UseSourceLink>false</UseSourceLink>
+          <IncludeTestAssembly>false</IncludeTestAssembly>
+        </Configuration>
+      </DataCollector>
+    </DataCollectors>
+  </DataCollectionRunSettings>
+</RunSettings>

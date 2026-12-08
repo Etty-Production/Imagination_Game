@@ -1,0 +1,127 @@
+{
+  "runs": [
+    {
+      "name": "recovery-1u",
+      "users": 1,
+      "requests": 11,
+      "failures": 0,
+      "errorRatePercent": 0.0,
+      "requestsPerSecond": 0.62,
+      "aggregateP95Ms": 69.0,
+      "gameP95Ms": 7.0,
+      "negotiateP95Ms": 1.0,
+      "authP95Ms": 69.0
+    },
+    {
+      "name": "baseline-1u",
+      "users": 1,
+      "requests": 11,
+      "failures": 0,
+      "errorRatePercent": 0.0,
+      "requestsPerSecond": 0.63,
+      "aggregateP95Ms": 217.0,
+      "gameP95Ms": 8.0,
+      "negotiateP95Ms": 3.0,
+      "authP95Ms": 217.0
+    },
+    {
+      "name": "load-10u",
+      "users": 10,
+      "requests": 301,
+      "failures": 0,
+      "errorRatePercent": 0.0,
+      "requestsPerSecond": 5.11,
+      "aggregateP95Ms": 70.0,
+      "gameP95Ms": 6.0,
+      "negotiateP95Ms": 6.0,
+      "authP95Ms": 137.0
+    },
+    {
+      "name": "stress-20u",
+      "users": 20,
+      "requests": 315,
+      "failures": 0,
+      "errorRatePercent": 0.0,
+      "requestsPerSecond": 10.87,
+      "aggregateP95Ms": 120.0,
+      "gameP95Ms": 7.0,
+      "negotiateP95Ms": 5.0,
+      "authP95Ms": 120.0
+    },
+    {
+      "name": "stress-30u",
+      "users": 30,
+      "requests": 483,
+      "failures": 0,
+      "errorRatePercent": 0.0,
+      "requestsPerSecond": 16.55,
+      "aggregateP95Ms": 150.0,
+      "gameP95Ms": 7.0,
+      "negotiateP95Ms": 6.0,
+      "authP95Ms": 140.0
+    },
+    {
+      "name": "stress-40u",
+      "users": 40,
+      "requests": 635,
+      "failures": 0,
+      "errorRatePercent": 0.0,
+      "requestsPerSecond": 21.75,
+      "aggregateP95Ms": 200.0,
+      "gameP95Ms": 8.0,
+      "negotiateP95Ms": 7.0,
+      "authP95Ms": 150.0
+    },
+    {
+      "name": "stress-80u",
+      "users": 80,
+      "requests": 1274,
+      "failures": 0,
+      "errorRatePercent": 0.0,
+      "requestsPerSecond": 43.55,
+      "aggregateP95Ms": 450.0,
+      "gameP95Ms": 11.0,
+      "negotiateP95Ms": 11.0,
+      "authP95Ms": 260.0
+    },
+    {
+      "name": "stress-120u",
+      "users": 120,
+      "requests": 1870,
+      "failures": 0,
+      "errorRatePercent": 0.0,
+      "requestsPerSecond": 63.98,
+      "aggregateP95Ms": 480.0,
+      "gameP95Ms": 16.0,
+      "negotiateP95Ms": 14.0,
+      "authP95Ms": 230.0
+    },
+    {
+      "name": "stress-200u",
+      "users": 200,
+      "requests": 3010,
+      "failures": 0,
+      "errorRatePercent": 0.0,
+      "requestsPerSecond": 102.6,
+      "aggregateP95Ms": 580.0,
+      "gameP95Ms": 120.0,
+      "negotiateP95Ms": 190.0,
+      "authP95Ms": 750.0
+    }
+  ],
+  "steadyStateP95ThresholdMs": 100,
+  "authP95ThresholdMs": 500,
+  "degradationRun": {
+    "name": "stress-200u",
+    "users": 200,
+    "requests": 3010,
+    "failures": 0,
+    "errorRatePercent": 0.0,
+    "requestsPerSecond": 102.6,
+    "aggregateP95Ms": 580.0,
+    "gameP95Ms": 120.0,
+    "negotiateP95Ms": 190.0,
+    "authP95Ms": 750.0
+  },
+  "maxRequestsPerSecond": 102.6
+}

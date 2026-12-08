@@ -1,0 +1,58 @@
+{
+  "total": 42,
+  "byType": {
+    "BR": 5,
+    "UR": 8,
+    "FR": 21,
+    "NFR": 8
+  },
+  "directCoverage": 22,
+  "directCoveragePercent": 52.38,
+  "directByType": {
+    "FR": 21,
+    "NFR": 1
+  },
+  "coveredWithTransitiveOrWorks": 41,
+  "coveredWithTransitiveOrWorksPercent": 97.62,
+  "coveredByType": {
+    "BR": 5,
+    "UR": 8,
+    "FR": 21,
+    "NFR": 7
+  },
+  "uncovered": [
+    "NFR-06"
+  ],
+  "directlyUncovered": [
+    "BR-01",
+    "BR-02",
+    "BR-03",
+    "BR-04",
+    "BR-05",
+    "UR-01",
+    "UR-02",
+    "UR-03",
+    "UR-04",
+    "UR-05",
+    "UR-06",
+    "UR-07",
+    "UR-08",
+    "NFR-01",
+    "NFR-02",
+    "NFR-03",
+    "NFR-04",
+    "NFR-05",
+    "NFR-06",
+    "NFR-08"
+  ],
+  "testCaseOrphans": [],
+  "defectCounts": {
+    "FR-19": 2,
+    "NFR-07": 2,
+    "NFR-08": 2,
+    "NFR-05": 1,
+    "NFR-06": 1,
+    "NFR-02": 1,
+    "NFR-01": 1
+  }
+}

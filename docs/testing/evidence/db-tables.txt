@@ -1,0 +1,13 @@
+﻿       tablename       
+-----------------------
+ AspNetRoleClaims
+ AspNetRoles
+ AspNetUserClaims
+ AspNetUserLogins
+ AspNetUserRoles
+ AspNetUserTokens
+ AspNetUsers
+ Players
+ __EFMigrationsHistory
+(9 ёЄЁюъ)
+

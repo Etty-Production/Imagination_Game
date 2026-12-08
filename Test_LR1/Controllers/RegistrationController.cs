@@ -1,6 +1,7 @@
-﻿using Microsoft.AspNetCore.Identity;
+﻿using System.Data.Common;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using System.Security.Claims;
+using Microsoft.EntityFrameworkCore;
 using Test_LR1.Models;
 
 namespace Test_LR1.Controllers
@@ -9,13 +10,16 @@ namespace Test_LR1.Controllers
     {
         private readonly UserManager<IdentityUser> _userManager;
         private readonly SignInManager<IdentityUser> _signInManager;
+        private readonly ILogger<RegistrationController> _logger;
 
         public RegistrationController(
             UserManager<IdentityUser> userManager,
-            SignInManager<IdentityUser> signInManager)
+            SignInManager<IdentityUser> signInManager,
+            ILogger<RegistrationController> logger)
         {
             _userManager = userManager;
             _signInManager = signInManager;
+            _logger = logger;
         }
 
         [HttpGet]
@@ -36,15 +40,27 @@ namespace Test_LR1.Controllers
 
             var user = new IdentityUser
             {
-                UserName = model.DisplayName,   
+                UserName = model.DisplayName,
                 Email = model.Email
             };
 
-            var result = await _userManager.CreateAsync(user, model.Password);
+            IdentityResult result;
+
+            try
+            {
+                result = await _userManager.CreateAsync(user, model.Password);
+            }
+            catch (Exception ex) when (IsDatabaseFailure(ex))
+            {
+                _logger.LogError(ex, "Ошибка БД при регистрации пользователя {UserName}", model.DisplayName);
+                ModelState.AddModelError(string.Empty, DatabaseUnavailableMessage);
+                return View(model);
+            }
 
             if (result.Succeeded)
             {
                 await _signInManager.SignInAsync(user, isPersistent: false);
+                _logger.LogInformation("Пользователь {UserName} зарегистрирован.", user.UserName);
 
                 // await _userManager.AddToRoleAsync(user, "User");
 
@@ -76,14 +92,26 @@ namespace Test_LR1.Controllers
             if (!ModelState.IsValid)
                 return View(model);
 
-            var result = await _signInManager.PasswordSignInAsync(
-                model.Name,          
-                model.Password,
-                model.RememberMe,
-                lockoutOnFailure: true);
+            Microsoft.AspNetCore.Identity.SignInResult result;
+
+            try
+            {
+                result = await _signInManager.PasswordSignInAsync(
+                    model.Name,
+                    model.Password,
+                    model.RememberMe,
+                    lockoutOnFailure: true);
+            }
+            catch (Exception ex) when (IsDatabaseFailure(ex))
+            {
+                _logger.LogError(ex, "Ошибка БД при входе пользователя {UserName}", model.Name);
+                ModelState.AddModelError(string.Empty, DatabaseUnavailableMessage);
+                return View(model);
+            }
 
             if (result.Succeeded)
             {
+                _logger.LogInformation("Пользователь {UserName} вошёл в систему.", model.Name);
 
                 if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
                     return Redirect(returnUrl);
@@ -91,10 +119,12 @@ namespace Test_LR1.Controllers
                 return RedirectToAction("Index", "Home");
             }
 
+            _logger.LogWarning("Неудачная попытка входа для {UserName}.", model.Name);
+
             if (result.IsLockedOut)
                 ModelState.AddModelError(string.Empty, "Аккаунт заблокирован. Попробуйте позже.");
             else
-                ModelState.AddModelError(string.Empty, "Неверный email или пароль.");
+                ModelState.AddModelError(string.Empty, "Неверное имя или пароль.");
 
             return View(model);
         }
@@ -103,8 +133,20 @@ namespace Test_LR1.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Logout()
         {
+            _logger.LogInformation("Пользователь {UserName} вышел из системы.", User.Identity?.Name);
             await _signInManager.SignOutAsync();
             return RedirectToAction("Index", "Home");
         }
+
+        private const string DatabaseUnavailableMessage =
+            "Не удалось обратиться к базе данных. Проверьте подключение к PostgreSQL и повторите попытку.";
+
+        private static bool IsDatabaseFailure(Exception exception)
+        {
+            return exception is DbException
+                or DbUpdateException
+                or TimeoutException
+                || exception.InnerException is DbException;
+        }
     }
-} 
+}

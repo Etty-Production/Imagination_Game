@@ -1,0 +1,1182 @@
+{
+  "info": {
+    "_postman_id": "4f7f8e9a-6b1c-4a7e-9d2c-3b5a0c9e4a11",
+    "name": "Rider Online - Task 4 API and security",
+    "description": "Коллекция проверяет публичные страницы, регистрацию, вход/выход, antiforgery, SignalR negotiate, негативные сценарии, открытый редирект, 404 и отсутствие утечек в ошибках. Локальный стенд использует самоподписанный HTTPS-сертификат, поэтому в Postman отключается SSL certificate verification, а Newman запускается с флагом --insecure. Запуск: newman run RiderOnline.Task4.postman_collection.json -e RiderOnline.Task4.postman_environment.json --insecure --reporters cli,json,htmlextra --reporter-json-export newman-report.json --reporter-htmlextra-export newman-report.html",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://127.0.0.1:7001"
+    },
+    {
+      "key": "qaPassword",
+      "value": "QaTask4!2026"
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "if (!pm.collectionVariables.get('runId')) {",
+          "  const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);",
+          "  pm.collectionVariables.set('runId', id);",
+          "  pm.collectionVariables.set('qaName', 'qa4_' + id);",
+          "  pm.collectionVariables.set('qaEmail', 'qa4_' + id + '@example.test');",
+          "}",
+          "pm.collectionVariables.set('baseUrl', pm.collectionVariables.get('baseUrl') || pm.environment.get('baseUrl') || 'https://127.0.0.1:7001');",
+          "pm.collectionVariables.set('qaPassword', pm.collectionVariables.get('qaPassword') || pm.environment.get('qaPassword') || 'QaTask4!2026');"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "01 Public pages",
+      "item": [
+        {
+          "name": "01.01 Landing page",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "function decodeHtml(value) {",
+                  "  return value.replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCharCode(parseInt(hex, 16))).replace(/&#([0-9]+);/g, (_, dec) => String.fromCharCode(parseInt(dec, 10)));",
+                  "}",
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "const body = decodeHtml(pm.response.text());",
+                  "pm.test('landing page is rendered', () => { pm.expect(body).to.include('auth-screen'); pm.expect(body).to.include('auth-card'); });",
+                  "pm.test('game canvas is not exposed to anonymous user', () => pm.expect(body).to.not.include('game-canvas'));",
+                  "pm.test('no server stack or SQL in HTML', () => { pm.expect(body).to.not.include('Npgsql'); pm.expect(body).to.not.include('SqlException'); pm.expect(body).to.not.match(/at Test_LR1\\./); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                ""
+              ]
+            }
+          }
+        },
+        {
+          "name": "01.02 Login page and antiforgery token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.text();",
+                  "pm.test('login form and fields exist', () => { pm.expect(body).to.include('action=\"/Registration/Login\"'); pm.expect(body).to.include('id=\"Name\"'); pm.expect(body).to.include('id=\"Password\"'); });",
+                  "const match = body.match(/name=\"__RequestVerificationToken\" type=\"hidden\" value=\"([^\"]+)\"/);",
+                  "pm.test('antiforgery token present', () => pm.expect(match).to.not.be.null);",
+                  "if (match) { pm.collectionVariables.set('loginToken', match[1]); }",
+                  "pm.test('antiforgery cookie set', () => pm.expect(pm.response.headers.get('Set-Cookie') || '').to.include('Antiforgery'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/Registration/Login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "Registration",
+                "Login"
+              ]
+            }
+          }
+        },
+        {
+          "name": "01.03 Register page and antiforgery token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.text();",
+                  "pm.test('register form and fields exist', () => { pm.expect(body).to.include('action=\"/Registration/Register\"'); pm.expect(body).to.include('id=\"Email\"'); pm.expect(body).to.include('id=\"DisplayName\"'); pm.expect(body).to.include('id=\"ConfirmPassword\"'); });",
+                  "const match = body.match(/name=\"__RequestVerificationToken\" type=\"hidden\" value=\"([^\"]+)\"/);",
+                  "pm.test('antiforgery token present', () => pm.expect(match).to.not.be.null);",
+                  "if (match) { pm.collectionVariables.set('registerToken', match[1]); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/Registration/Register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "Registration",
+                "Register"
+              ]
+            }
+          }
+        },
+        {
+          "name": "01.04 Privacy page",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "function decodeHtml(value) {",
+                  "  return value.replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCharCode(parseInt(hex, 16))).replace(/&#([0-9]+);/g, (_, dec) => String.fromCharCode(parseInt(dec, 10)));",
+                  "}",
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "const body = decodeHtml(pm.response.text());",
+                  "pm.test('privacy content rendered', () => pm.expect(body).to.include('Privacy Policy'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/Home/Privacy",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "Home",
+                "Privacy"
+              ]
+            }
+          }
+        },
+        {
+          "name": "01.05 Favicon",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "const type = pm.response.headers.get('Content-Type') || '';",
+                  "pm.test('content type is an image', () => pm.expect(type).to.match(/^image\\//));",
+                  "pm.test('favicon is not empty', () => pm.expect(pm.response.responseSize).to.be.above(0));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/favicon.ico",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "favicon.ico"
+              ]
+            }
+          }
+        },
+        {
+          "name": "01.06 Unknown page returns 404 without details",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "function decodeHtml(value) {",
+                  "  return value.replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCharCode(parseInt(hex, 16))).replace(/&#([0-9]+);/g, (_, dec) => String.fromCharCode(parseInt(dec, 10)));",
+                  "}",
+                  "pm.test('status 404', () => pm.response.to.have.status(404));",
+                  "const body = decodeHtml(pm.response.text());",
+                  "pm.test('no stack or SQL in 404 body', () => { pm.expect(body).to.not.include('Npgsql'); pm.expect(body).to.not.include('SqlException'); pm.expect(body).to.not.match(/at Test_LR1\\./); pm.expect(body).to.not.match(/[A-Z]:\\\\\\\\/); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/does-not-exist-{{runId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "does-not-exist-{{runId}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 Negative authentication",
+      "item": [
+        {
+          "name": "02.01 Login without antiforgery is rejected",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "function decodeHtml(value) {",
+                  "  return value.replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCharCode(parseInt(hex, 16))).replace(/&#([0-9]+);/g, (_, dec) => String.fromCharCode(parseInt(dec, 10)));",
+                  "}",
+                  "pm.test('status 400', () => pm.response.to.have.status(400));",
+                  "const body = decodeHtml(pm.response.text());",
+                  "pm.test('no stack or SQL in response', () => { pm.expect(body).to.not.include('Npgsql'); pm.expect(body).to.not.include('SqlException'); pm.expect(body).to.not.match(/at Test_LR1\\./); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "Name",
+                  "value": "missing-user"
+                },
+                {
+                  "key": "Password",
+                  "value": "QaTask4!2026"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/Registration/Login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "Registration",
+                "Login"
+              ]
+            }
+          }
+        },
+        {
+          "name": "02.02 Nonexistent user gets generic login error",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "function decodeHtml(value) {",
+                  "  return value.replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCharCode(parseInt(hex, 16))).replace(/&#([0-9]+);/g, (_, dec) => String.fromCharCode(parseInt(dec, 10)));",
+                  "}",
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "const body = decodeHtml(pm.response.text());",
+                  "pm.test('generic error is shown', () => pm.expect(body).to.include('Неверное имя или пароль'));",
+                  "pm.test('user existence is not disclosed', () => { pm.expect(body).to.not.include('не найден'); pm.expect(body.toLowerCase()).to.not.include('not found'); });",
+                  "pm.test('no stack or SQL in response', () => { pm.expect(body).to.not.include('Npgsql'); pm.expect(body).to.not.include('SqlException'); pm.expect(body).to.not.match(/at Test_LR1\\./); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "Name",
+                  "value": "missing_{{runId}}"
+                },
+                {
+                  "key": "Password",
+                  "value": "QaTask4!2026"
+                },
+                {
+                  "key": "__RequestVerificationToken",
+                  "value": "{{loginToken}}"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/Registration/Login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "Registration",
+                "Login"
+              ]
+            }
+          }
+        },
+        {
+          "name": "02.03 GameHub negotiate without authentication is rejected",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "function decodeHtml(value) {",
+                  "  return value.replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCharCode(parseInt(hex, 16))).replace(/&#([0-9]+);/g, (_, dec) => String.fromCharCode(parseInt(dec, 10)));",
+                  "}",
+                  "pm.test('status 401', () => pm.response.to.have.status(401));",
+                  "const body = decodeHtml(pm.response.text());",
+                  "pm.test('no connection token leaked', () => pm.expect(body).to.not.include('connectionToken'));",
+                  "pm.test('no stack or SQL in response', () => { pm.expect(body).to.not.include('Npgsql'); pm.expect(body).to.not.include('SqlException'); pm.expect(body).to.not.match(/at Test_LR1\\./); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/GameHub/negotiate?negotiateVersion=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "GameHub",
+                "negotiate"
+              ],
+              "query": [
+                {
+                  "key": "negotiateVersion",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 Registration chain",
+      "item": [
+        {
+          "name": "03.01 Fresh register token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "const match = pm.response.text().match(/name=\"__RequestVerificationToken\" type=\"hidden\" value=\"([^\"]+)\"/);",
+                  "pm.test('fresh token present', () => pm.expect(match).to.not.be.null);",
+                  "if (match) { pm.collectionVariables.set('registerToken', match[1]); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/Registration/Register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "Registration",
+                "Register"
+              ]
+            }
+          }
+        },
+        {
+          "name": "03.02 Register unique user",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "function decodeHtml(value) {",
+                  "  return value.replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCharCode(parseInt(hex, 16))).replace(/&#([0-9]+);/g, (_, dec) => String.fromCharCode(parseInt(dec, 10)));",
+                  "}",
+                  "pm.test('redirect after successful registration', () => { pm.expect([302, 303]).to.include(pm.response.code); });",
+                  "const location = pm.response.headers.get('Location') || '';",
+                  "pm.test('redirect goes to the home page', () => pm.expect(location).to.match(/\\/$/));",
+                  "const body = decodeHtml(pm.response.text());",
+                  "pm.test('no validation error in response', () => { pm.expect(body).to.not.include('Пароли не совпадают'); pm.expect(body.toLowerCase()).to.not.include('already taken'); });"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "Email",
+                  "value": "{{qaEmail}}"
+                },
+                {
+                  "key": "DisplayName",
+                  "value": "{{qaName}}"
+                },
+                {
+                  "key": "Password",
+                  "value": "{{qaPassword}}"
+                },
+                {
+                  "key": "ConfirmPassword",
+                  "value": "{{qaPassword}}"
+                },
+                {
+                  "key": "__RequestVerificationToken",
+                  "value": "{{registerToken}}"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/Registration/Register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "Registration",
+                "Register"
+              ]
+            }
+          }
+        },
+        {
+          "name": "03.03 Authenticated home is the game",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "function decodeHtml(value) {",
+                  "  return value.replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCharCode(parseInt(hex, 16))).replace(/&#([0-9]+);/g, (_, dec) => String.fromCharCode(parseInt(dec, 10)));",
+                  "}",
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "const body = decodeHtml(pm.response.text());",
+                  "pm.test('game UI is present', () => { pm.expect(body).to.include('id=\"game-canvas\"'); pm.expect(body).to.include('id=\"btn-rooms\"'); });",
+                  "pm.test('authenticated user is rendered', () => { pm.expect(body).to.include(pm.collectionVariables.get('qaName')); });",
+                  "pm.test('anonymous landing is not shown', () => pm.expect(body).to.not.include('auth-screen'));",
+                  "const match = body.match(/name=\"__RequestVerificationToken\" type=\"hidden\" value=\"([^\"]+)\"/);",
+                  "pm.test('logout antiforgery token present', () => pm.expect(match).to.not.be.null);",
+                  "if (match) { pm.collectionVariables.set('logoutToken', match[1]); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                ""
+              ]
+            }
+          }
+        },
+        {
+          "name": "03.04 GameHub negotiate for authenticated user",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "let json;",
+                  "try { json = pm.response.json(); } catch (error) { pm.expect.fail('response is not JSON'); }",
+                  "pm.test('connection token is a non-empty string', () => { pm.expect(json).to.have.property('connectionToken'); pm.expect(json.connectionToken).to.be.a('string').and.not.empty; });",
+                  "pm.test('transports are advertised', () => { pm.expect(json).to.have.property('availableTransports'); pm.expect(json.availableTransports).to.be.an('array').that.is.not.empty; });",
+                  "pm.test('spoofed userId is not echoed', () => pm.expect(JSON.stringify(json)).to.not.include('spoofed-user'));",
+                  "if (json && json.connectionToken) { pm.collectionVariables.set('connectionToken', json.connectionToken); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/GameHub/negotiate?negotiateVersion=1&userId=spoofed-user",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "GameHub",
+                "negotiate"
+              ],
+              "query": [
+                {
+                  "key": "negotiateVersion",
+                  "value": "1"
+                },
+                {
+                  "key": "userId",
+                  "value": "spoofed-user"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "03.05 Logout",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('redirect after logout', () => { pm.expect([302, 303]).to.include(pm.response.code); });",
+                  "pm.test('redirect goes home', () => pm.expect(pm.response.headers.get('Location') || '').to.match(/\\/$/));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "__RequestVerificationToken",
+                  "value": "{{logoutToken}}"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/Registration/Logout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "Registration",
+                "Logout"
+              ]
+            }
+          }
+        },
+        {
+          "name": "03.06 Session is really closed",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "function decodeHtml(value) {",
+                  "  return value.replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCharCode(parseInt(hex, 16))).replace(/&#([0-9]+);/g, (_, dec) => String.fromCharCode(parseInt(dec, 10)));",
+                  "}",
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "const body = decodeHtml(pm.response.text());",
+                  "pm.test('anonymous landing is back', () => pm.expect(body).to.include('auth-screen'));",
+                  "pm.test('game canvas is hidden again', () => pm.expect(body).to.not.include('game-canvas'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                ""
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 Login chain and open redirect",
+      "item": [
+        {
+          "name": "04.01 Fresh login token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "const match = pm.response.text().match(/name=\"__RequestVerificationToken\" type=\"hidden\" value=\"([^\"]+)\"/);",
+                  "pm.test('fresh token present', () => pm.expect(match).to.not.be.null);",
+                  "if (match) { pm.collectionVariables.set('loginToken', match[1]); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/Registration/Login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "Registration",
+                "Login"
+              ]
+            }
+          }
+        },
+        {
+          "name": "04.02 Login with valid credentials",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('redirect after login', () => { pm.expect([302, 303]).to.include(pm.response.code); });",
+                  "pm.test('redirect goes home', () => pm.expect(pm.response.headers.get('Location') || '').to.match(/\\/$/));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "Name",
+                  "value": "{{qaName}}"
+                },
+                {
+                  "key": "Password",
+                  "value": "{{qaPassword}}"
+                },
+                {
+                  "key": "__RequestVerificationToken",
+                  "value": "{{loginToken}}"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/Registration/Login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "Registration",
+                "Login"
+              ]
+            }
+          }
+        },
+        {
+          "name": "04.03 Authenticated home after login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "function decodeHtml(value) {",
+                  "  return value.replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCharCode(parseInt(hex, 16))).replace(/&#([0-9]+);/g, (_, dec) => String.fromCharCode(parseInt(dec, 10)));",
+                  "}",
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "const body = decodeHtml(pm.response.text());",
+                  "pm.test('game UI is present', () => pm.expect(body).to.include('id=\"game-canvas\"'));",
+                  "pm.test('same user is rendered', () => pm.expect(body).to.include(pm.collectionVariables.get('qaName')));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                ""
+              ]
+            }
+          }
+        },
+        {
+          "name": "04.04 Login page redirects authenticated user",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('redirect when already authenticated', () => { pm.expect([302, 303]).to.include(pm.response.code); });",
+                  "pm.test('redirect goes home', () => pm.expect(pm.response.headers.get('Location') || '').to.match(/\\/$/));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/Registration/Login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "Registration",
+                "Login"
+              ]
+            }
+          }
+        },
+        {
+          "name": "04.05 Logout before open-redirect test",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "function decodeHtml(value) {",
+                  "  return value.replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCharCode(parseInt(hex, 16))).replace(/&#([0-9]+);/g, (_, dec) => String.fromCharCode(parseInt(dec, 10)));",
+                  "}",
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "const body = decodeHtml(pm.response.text());",
+                  "const match = body.match(/name=\"__RequestVerificationToken\" type=\"hidden\" value=\"([^\"]+)\"/);",
+                  "pm.test('logout token present', () => pm.expect(match).to.not.be.null);",
+                  "if (match) { pm.collectionVariables.set('logoutToken', match[1]); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                ""
+              ]
+            }
+          }
+        },
+        {
+          "name": "04.06 Close authenticated session",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('redirect after logout', () => { pm.expect([302, 303]).to.include(pm.response.code); });"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "__RequestVerificationToken",
+                  "value": "{{logoutToken}}"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/Registration/Logout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "Registration",
+                "Logout"
+              ]
+            }
+          }
+        },
+        {
+          "name": "04.07 External returnUrl is ignored",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200 for GET login form', () => pm.response.to.have.status(200));",
+                  "const match = pm.response.text().match(/name=\"__RequestVerificationToken\" type=\"hidden\" value=\"([^\"]+)\"/);",
+                  "if (match) { pm.collectionVariables.set('loginToken', match[1]); }",
+                  "pm.test('token present', () => pm.expect(match).to.not.be.null);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/Registration/Login?returnUrl=https%3A%2F%2Fevil.example%2Fsteal",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "Registration",
+                "Login"
+              ],
+              "query": [
+                {
+                  "key": "returnUrl",
+                  "value": "https://evil.example/steal"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "04.08 Login does not redirect to an external host",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('redirect after login', () => { pm.expect([302, 303]).to.include(pm.response.code); });",
+                  "const location = pm.response.headers.get('Location') || '';",
+                  "pm.test('external returnUrl is not used', () => { pm.expect(location).to.not.include('evil.example'); pm.expect(location).to.match(/\\/$/); });"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "Name",
+                  "value": "{{qaName}}"
+                },
+                {
+                  "key": "Password",
+                  "value": "{{qaPassword}}"
+                },
+                {
+                  "key": "returnUrl",
+                  "value": "https://evil.example/steal"
+                },
+                {
+                  "key": "__RequestVerificationToken",
+                  "value": "{{loginToken}}"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/Registration/Login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "Registration",
+                "Login"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 Security probes",
+      "item": [
+        {
+          "name": "05.01 Error page hides stack and paths",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "function decodeHtml(value) {",
+                  "  return value.replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCharCode(parseInt(hex, 16))).replace(/&#([0-9]+);/g, (_, dec) => String.fromCharCode(parseInt(dec, 10)));",
+                  "}",
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "const body = decodeHtml(pm.response.text());",
+                  "pm.test('request id is shown', () => pm.expect(body).to.include('Request ID'));",
+                  "pm.test('no stack, SQL or server paths', () => { pm.expect(body).to.not.include('Npgsql'); pm.expect(body).to.not.include('SqlException'); pm.expect(body).to.not.match(/at Test_LR1\\./); pm.expect(body).to.not.match(/[A-Z]:\\\\\\\\/); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/Home/Error",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "Home",
+                "Error"
+              ]
+            }
+          }
+        },
+        {
+          "name": "05.02 Authenticated negotiate does not echo spoofed userId",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "let json;",
+                  "try { json = pm.response.json(); } catch (error) { pm.expect.fail('response is not JSON'); }",
+                  "pm.test('spoofed identifier is not present in response', () => pm.expect(JSON.stringify(json)).to.not.include('spoofed-user'));",
+                  "pm.test('no user list or personal data is returned', () => { pm.expect(JSON.stringify(json)).to.not.include('userName'); pm.expect(JSON.stringify(json)).to.not.include('userId'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/GameHub/negotiate?negotiateVersion=1&userId=spoofed-user",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "GameHub",
+                "negotiate"
+              ],
+              "query": [
+                {
+                  "key": "negotiateVersion",
+                  "value": "1"
+                },
+                {
+                  "key": "userId",
+                  "value": "spoofed-user"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "05.03 Nonexistent API route returns 404",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "function decodeHtml(value) {",
+                  "  return value.replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCharCode(parseInt(hex, 16))).replace(/&#([0-9]+);/g, (_, dec) => String.fromCharCode(parseInt(dec, 10)));",
+                  "}",
+                  "pm.test('status 404', () => pm.response.to.have.status(404));",
+                  "const body = decodeHtml(pm.response.text());",
+                  "pm.test('no stack or SQL in error', () => { pm.expect(body).to.not.include('Npgsql'); pm.expect(body).to.not.include('SqlException'); pm.expect(body).to.not.match(/at Test_LR1\\./); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/unknown-{{runId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "unknown-{{runId}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 Cleanup",
+      "item": [
+        {
+          "name": "06.00 Refresh logout token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.text();",
+                  "const match = body.match(/name=\"__RequestVerificationToken\" type=\"hidden\" value=\"([^\"]+)\"/);",
+                  "pm.test('logout token present', () => pm.expect(match).to.not.be.null);",
+                  "if (match) { pm.collectionVariables.set('logoutToken', match[1]); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                ""
+              ]
+            }
+          }
+        },
+        {
+          "name": "06.01 Logout",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('redirect after cleanup logout', () => { pm.expect([302, 303]).to.include(pm.response.code); });"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "__RequestVerificationToken",
+                  "value": "{{logoutToken}}"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/Registration/Logout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "Registration",
+                "Logout"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
